@@ -25,7 +25,7 @@ def window(QR_coord, frame):
     dark_img = detect_white(warped)
 
     result, beQR = QRdetect(dark_img, width, height, result)
-
+  
     if beQR == False:
         return False
 
@@ -67,14 +67,11 @@ def QRdetect(dark_img, width, height, result):
         x, y = point
         cv2.circle(result, (round(x), round(y)), 5, (0, 255, 0), -1)
         if dark_img[round(x), round(y)] == 0:
-            bin_points.append(True)
+            pass
         else:
-            bin_points.append(False)
+            return result, False
 
-    if False in bin_points:
-        beQR = False
-
-    return result, beQR
+    return result, True
 
 
 def pickPoint(img):
